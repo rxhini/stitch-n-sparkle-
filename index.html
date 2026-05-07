@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stitch & Sparkle ✨</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f5f7ff;
+        text-align:center;
+        padding:30px;
+    }
+
+    h1{
+        color:#4a63ff;
+    }
+
+    .container{
+        margin-top:30px;
+    }
+
+    .bracelet{
+        background:white;
+        padding:15px;
+        margin:15px auto;
+        width:250px;
+        border-radius:15px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    button{
+        border:none;
+        padding:10px 18px;
+        margin:10px;
+        border-radius:12px;
+        cursor:pointer;
+        font-size:15px;
+    }
+
+    .add-btn{
+        background:#4a63ff;
+        color:white;
+    }
+
+    .delete-one{
+        background:#ffb703;
+        color:white;
+    }
+
+    .delete-all{
+        background:#ff4d6d;
+        color:white;
+    }
+
+    button:hover{
+        opacity:0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Stitch & Sparkle ✨</h1>
+
+<p>Create your cute bracelet collection 💙</p>
+
+<div>
+    <button class="add-btn" onclick="addBracelet()">Add Bracelet ✨</button>
+    <button class="delete-one" onclick="deleteOne()">Delete One 🗑️</button>
+    <button class="delete-all" onclick="deleteAll()">Delete All ❌</button>
+</div>
+
+<div class="container" id="braceletContainer">
+
+    <div class="bracelet">
+        💙 Blue Sparkle Bracelet
+    </div>
+
+</div>
+
+<script>
+
+let braceletCount = 1;
+
+function addBracelet() {
+
+    braceletCount++;
+
+    const bracelet = document.createElement("div");
+
+    bracelet.classList.add("bracelet");
+
+    bracelet.innerHTML = `✨ Custom Bracelet ${braceletCount}`;
+
+    document.getElementById("braceletContainer").appendChild(bracelet);
+}
+
+function deleteOne() {
+
+    const bracelets = document.querySelectorAll(".bracelet");
+
+    if(bracelets.length > 0){
+        bracelets[bracelets.length - 1].remove();
+    }
+}
+
+function deleteAll() {
+
+    document.getElementById("braceletContainer").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
